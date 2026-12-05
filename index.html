@@ -9,6 +9,7 @@
   <meta property="og:description" content="웹 개발과 데이터 분석에 관심이 있는 국민대학교 학생 금민준입니다.">
   <meta property="og:type" content="website">
   <title>금민준 | 개인 홈페이지</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='30' font-weight='700' fill='white'%3E금%3C/text%3E%3C/svg%3E">
   <style>
     :root {
       --bg: #f7f9fb;
@@ -85,8 +86,25 @@
     }
     .nav-brand { font-weight: 700; font-size: 1.1rem; letter-spacing: -0.01em; }
     .nav-links { display: flex; gap: 1.2rem; align-items: center; }
-    .nav-links a { color: var(--muted); font-size: .95rem; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: .95rem;
+      position: relative;
+      padding-bottom: 2px;
+    }
     .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    /* 현재 보고 있는 섹션 강조 (scrollspy) */
+    .nav-links a.active { color: var(--accent); font-weight: 600; }
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -3px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
 
     .nav-tools { display: flex; align-items: center; gap: .5rem; flex-shrink: 0; }
     .theme-toggle {
@@ -256,6 +274,7 @@
     dd { margin: 0; }
 
     /* ---------- Skills ---------- */
+    .skills-note { margin: -0.6rem 0 1.2rem; font-size: .82rem; color: var(--muted); }
     .skill-group { margin-bottom: 1.4rem; }
     .skill-group h3 { font-size: 1rem; margin: 0 0 .7rem; color: var(--muted); }
     .tags { display: flex; flex-wrap: wrap; gap: .6rem; }
@@ -270,6 +289,13 @@
       transition: transform .15s ease, border-color .2s ease;
     }
     .tag:hover { transform: translateY(-2px); border-color: var(--accent); }
+    /* 숙련도 점 표시 */
+    .tag .level { display: inline-flex; gap: 3px; margin-left: .5rem; vertical-align: middle; }
+    .tag .level i {
+      width: 6px; height: 6px; border-radius: 999px;
+      background: var(--line); display: inline-block;
+    }
+    .tag .level i.on { background: var(--accent); }
 
     /* ---------- Projects ---------- */
     .project-grid {
@@ -344,6 +370,11 @@
     }
     .gb-field input:focus,
     .gb-field textarea:focus { outline: none; border-color: var(--accent); }
+    .gb-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+    .gb-count { font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .gb-count.warn { color: #dc2626; }
+    .gb-form button[disabled] { opacity: .6; cursor: not-allowed; }
+    .gb-form button[disabled]:hover { transform: none; }
     .gb-status { font-size: .9rem; color: var(--muted); min-height: 1.3em; margin-top: .8rem; }
     .gb-status.error { color: #dc2626; }
     .gb-status.success { color: var(--accent); }
@@ -383,7 +414,19 @@
     /* ---------- Responsive ---------- */
     @media (max-width: 560px) {
       h1 { font-size: 2.2rem; }
-      .nav-links a { display: none; }
+      /* 좁은 화면: 섹션 링크를 숨기는 대신 가로 스크롤 가능한 작은 메뉴로 유지 */
+      .nav-inner { flex-wrap: wrap; }
+      .nav-links {
+        order: 3;
+        width: 100%;
+        gap: .9rem;
+        overflow-x: auto;
+        padding-bottom: .2rem;
+        -webkit-overflow-scrolling: touch;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links { scrollbar-width: none; }
+      .nav-links a { font-size: .9rem; white-space: nowrap; }
       ul.career li { grid-template-columns: 1fr; gap: .2rem; }
       dl { grid-template-columns: 1fr; gap: .1rem 0; }
       dt { margin-top: .6rem; }
@@ -452,21 +495,22 @@
 
     <section class="reveal" id="skills">
       <h2 data-ko="기술" data-en="Skills">기술</h2>
+      <p class="skills-note" data-ko="점은 현재 익숙한 정도를 스스로 표시한 것입니다." data-en="The dots are a self-rated sense of how comfortable I am with each.">점은 현재 익숙한 정도를 스스로 표시한 것입니다.</p>
       <div class="skill-group">
         <h3 data-ko="프런트엔드" data-en="Frontend">프런트엔드</h3>
         <div class="tags">
-          <span class="tag">HTML</span>
-          <span class="tag">CSS</span>
-          <span class="tag">JavaScript</span>
+          <span class="tag">HTML <span class="level" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+          <span class="tag">CSS <span class="level" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span></span>
+          <span class="tag">JavaScript <span class="level" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span></span>
           <span class="tag" data-ko="반응형 웹" data-en="Responsive Web">반응형 웹</span>
         </div>
       </div>
       <div class="skill-group">
         <h3 data-ko="데이터 · 기타" data-en="Data · Others">데이터 · 기타</h3>
         <div class="tags">
-          <span class="tag">Python</span>
+          <span class="tag">Python <span class="level" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span></span>
           <span class="tag" data-ko="데이터 분석" data-en="Data Analysis">데이터 분석</span>
-          <span class="tag">Git / GitHub</span>
+          <span class="tag">Git / GitHub <span class="level" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span></span>
         </div>
       </div>
     </section>
@@ -525,7 +569,10 @@
           <input type="text" id="gbName" name="name" maxlength="40" required placeholder="이름 또는 닉네임" data-ko-ph="이름 또는 닉네임" data-en-ph="Name or nickname" autocomplete="name">
         </div>
         <div class="gb-field">
-          <label for="gbMessage" data-ko="메시지" data-en="Message">메시지</label>
+          <div class="gb-label-row">
+            <label for="gbMessage" data-ko="메시지" data-en="Message">메시지</label>
+            <span class="gb-count" id="gbCount" aria-hidden="true">0 / 500</span>
+          </div>
           <textarea id="gbMessage" name="message" rows="3" maxlength="500" required placeholder="남기고 싶은 말을 적어 주세요" data-ko-ph="남기고 싶은 말을 적어 주세요" data-en-ph="Write anything you'd like to leave"></textarea>
         </div>
         <button type="submit" class="btn btn-primary" id="gbSubmit" data-ko="✍️ 남기기" data-en="✍️ Post">✍️ 남기기</button>
@@ -756,6 +803,44 @@
       }, { threshold: 0.12 });
       items.forEach(function (el) { observer.observe(el); });
     })();
+
+    // ---------- Nav scrollspy (현재 섹션 메뉴 강조) ----------
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+      if (links.length === 0 || !('IntersectionObserver' in window)) return;
+
+      var map = {}; // section id -> link
+      var sections = [];
+      links.forEach(function (link) {
+        var id = link.getAttribute('href').slice(1);
+        var sec = document.getElementById(id);
+        if (sec) { map[id] = link; sections.push(sec); }
+      });
+
+      function setActive(id) {
+        links.forEach(function (l) {
+          var on = l.getAttribute('href') === '#' + id;
+          l.classList.toggle('active', on);
+          if (on) l.setAttribute('aria-current', 'true');
+          else l.removeAttribute('aria-current');
+        });
+      }
+
+      var visible = {};
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          visible[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0;
+        });
+        // 가장 많이 보이는 섹션을 현재로
+        var bestId = null, best = 0;
+        Object.keys(visible).forEach(function (id) {
+          if (visible[id] > best) { best = visible[id]; bestId = id; }
+        });
+        if (bestId) setActive(bestId);
+      }, { rootMargin: '-45% 0px -45% 0px', threshold: [0, 0.25, 0.5, 1] });
+
+      sections.forEach(function (s) { observer.observe(s); });
+    })();
   </script>
 
   <!-- ---------- Guestbook (Supabase) ---------- -->
@@ -772,6 +857,18 @@
       var submitBtn = document.getElementById('gbSubmit');
       var statusEl = document.getElementById('gbStatus');
       var listEl = document.getElementById('gbList');
+      var countEl = document.getElementById('gbCount');
+      var MSG_MAX = 500;
+
+      // 메시지 글자 수 실시간 표시 + 한도 임박 시 색 강조
+      function updateCount() {
+        if (!countEl) return;
+        var len = msgInput.value.length;
+        countEl.textContent = len + ' / ' + MSG_MAX;
+        countEl.classList.toggle('warn', len >= MSG_MAX - 20);
+      }
+      msgInput.addEventListener('input', updateCount);
+      updateCount();
 
       if (!window.supabase || !window.supabase.createClient) {
         listEl.innerHTML = '<li class="gb-empty">' + (window.__lang === 'en' ? 'Could not load the guestbook. Please check your network connection.' : '방명록을 불러올 수 없습니다. 네트워크 연결을 확인해 주세요.') + '</li>';
@@ -894,6 +991,7 @@
             }
             setStatus(t('saved'), 'success');
             form.reset();
+            updateCount();
             loadGuestbook();
           });
       });
